@@ -224,3 +224,45 @@ const getUserWithAge = (users, age) => {
 // Приклад використання
 console.log(getUserWithAge(users, 39)); // {об'єкт користувача Sheree Anthony}
 console.log(getUserWithAge(users, 38)); // {об'єкт користувача Elma Head}
+
+// -------------------------------------------------------15---------------------------------------------------------------
+
+
+//1
+
+const calculateTotalBalance = users => {
+ return users.reduce((users, user) => users + user.balance, 0);
+};
+
+console.log(calculateTotalBalance(users)); // 20916
+
+//2
+
+const getUsersWithFriend = (users, friendName) => {
+  return users 
+  .filter(user => user.friends.includes(friendName)).map(user => user.name)
+};
+
+console.log(getUsersWithFriend(users, 'Briana Decker')); // [ 'Sharlene Bush', 'Sheree Anthony' ]
+console.log(getUsersWithFriend(users, 'Goldie Gentry')); // [ 'Elma Head', 'Sheree Anthony' ]
+
+//3
+
+const getNamesSortedByFriendsCount = users => {
+  const mat = (a,b) => a.friends.length - b.friends.length;
+ return users
+ .sort(mat).map(user => user.name)
+};
+
+console.log(getNamesSortedByFriendsCount(users));
+// [ 'Moore Hensley', 'Sharlene Bush', 'Elma Head', 'Carey Barr', 'Blackburn Dotson', 'Sheree Anthony', 'Ross Vazquez' ]
+
+
+//4
+
+
+const getSortedUniqueSkills = users => {
+  return [...new Set(users.flatMap(user => user.skills)).sort()];
+};
+console.log(getSortedUniqueSkills(users));
+// [ 'adipisicing', 'amet', 'anim', 'commodo', 'culpa', 'elit', 'ex', 'ipsum', 'irure', 'laborum', 'lorem', 'mollit', 'non', 'nostrud', 'nulla', 'proident', 'tempor', 'velit', 'veniam' ]
